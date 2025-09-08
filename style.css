@@ -1,0 +1,178 @@
+/* 기본 스타일 */
+body {
+  margin: 0 auto;
+  max-width: 1200px;
+  font-family: 'Arial', sans-serif;
+  scroll-behavior: smooth;
+  background-color: #f4f4f4;
+ 
+}
+.container{
+  max-width: 1200px;
+  max-height: 850px;
+  background: rgba(255, 255, 255, 0.055) url('img/축구장바탕.png') center/cover no-repeat;
+
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  top: 0px ; left: 0; right: 0; bottom: 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.6); /* 흰색 반투명 오버레이 */
+  /* 검은색으로 하고 싶으면 rgba(0,0,0,0.4) */
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #1e3a8a;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+header .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+}
+header nav ul li a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s;
+  padding: 10px;
+}
+header nav ul li a:hover {
+  color: #ffcc00;
+  font-weight: bold;
+}
+
+/* Hero Section */
+.hero {
+  position: relative; /* 가상요소 위치 지정 위해 추가 */
+  background: none;   /* 기존 배경 제거 */
+  height: 90vh;
+  color: darkorange;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('image.jpg') no-repeat center center;
+  background-size: contain;
+  opacity: 0.4;              /* 원하는 투명도로 조절 */
+  z-index: 1;
+  pointer-events: none;      /* 클릭 방해 방지 */
+}
+
+.hero > * {
+  position: relative;
+  z-index: 2;
+}
+.hero #pp{
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.cta-btn {
+  background-color: #ffcc00;
+  color: #1e3a8a;
+  padding: 12px 24px;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.3s;
+}
+
+.cta-btn:hover {
+  background-color: #f2b600;
+}
+
+/* 각 섹션 스타일 */
+.section {
+  padding: 60px 20px;
+  text-align: center;
+  background-color: white;
+  margin-bottom: 10px;
+}
+
+.section h2 {
+  color: #1e3a8a;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.section p {
+  color: #444;
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto 20px;
+}
+
+/* Footer 스타일 */
+footer {
+  background-color: #1e3a8a;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+footer .social a {
+  color: #ffcc00;
+  margin: 0 10px;
+  text-decoration: none;
+}
+
+footer .social a:hover {
+  text-decoration: underline;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  header nav ul {
+    flex-direction: column;
+    background-color: #1e3a8a;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    display: none;
+  }
+
+  header nav ul.show {
+    display: flex;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .cta-btn {
+    font-size: 0.9rem;
+    padding: 10px 20px;
+  }
+}
